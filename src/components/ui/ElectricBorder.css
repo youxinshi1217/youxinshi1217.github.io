@@ -1,0 +1,72 @@
+/* ElectricBorder.css —— 发光描边辉光层
+   改造点：
+   - --electric-light-color：先声明为 base 色，再用 oklch(from ...) 覆盖；
+     不支持 oklch 相对语法的旧浏览器会丢弃第二句，自动回退到 base 色（安全兜底）。
+   - 辉光层边框宽度用 var(--eb-glow-w, 2px)，由组件 thickness prop 透传。 */
+
+.electric-border {
+  /* 改造点：oklch 渐进增强兜底（先 base，后 oklch） */
+  --electric-light-color: var(--electric-border-color);
+  --electric-light-color: oklch(from var(--electric-border-color) l c h);
+  position: relative;
+  border-radius: inherit;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.eb-canvas-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.eb-canvas {
+  display: block;
+}
+
+.eb-content {
+  position: relative;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.eb-layers {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eb-glow-1,
+.eb-glow-2,
+.eb-background-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.eb-glow-1 {
+  /* 改造点：width 用 --eb-glow-w；颜色先 base 后 oklch（带 0.6 透明度）兜底 */
+  border: var(--eb-glow-w, 2px) solid var(--electric-border-color);
+  border: var(--eb-glow-w, 2px) solid oklch(from var(--electric-border-color) l c h / 0.6);
+  filter: blur(1px);
+}
+
+.eb-glow-2 {
+  border: var(--eb-glow-w, 2px) solid var(--electric-light-color);
+  filter: blur(4px);
+}
+
+.eb-background-glow {
+  z-index: -1;
+  transform: scale(1.1);
+  filter: blur(32px);
+  opacity: 0.3;
+  background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));
+}

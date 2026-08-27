@@ -1,0 +1,169 @@
+/* ============================================================
+   CardNav.css —— 本站暗色暖调重着色版（移植自 React Bits CardNav）
+   架构约定（见规划文档"混合式"）：
+   - 60px 顶栏固定高度、脱离文档流 fixed 常驻（由 ArchiveNavbar 的 <motion.nav> 负责）；
+     因已 fixed，布局层需在内容容器补 padding-top（见 Layout.jsx 的 main.pt-[var(--nav-h)]）。
+   - 本文件只负责"展开浮层 + 卡片"：浮层绝对定位在顶栏下方 (top:100%)，
+     GSAP 动画其 height(0 → 内容高度)，覆盖在内容之上，不顶动页面布局。
+   - 配色全部走本站 token（surface / canvas / ink / ink-soft / hairline / pine / clay）。
+   - 保留原组件的卡片 stagger 入场类名，便于与模板对照、保真交互手感。
+   ============================================================ */
+
+/* 展开浮层：绝对定位覆盖在顶栏下方 */
+.card-nav-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow: hidden;
+  /* 毛玻璃：与导航栏本体同色（40% 半透明）+ 同模糊（12px）。
+     仅作用于容器背景与卡间缝隙，卡片本身保持实色黑（见 .nav-card）。 */
+  background-color: rgba(26, 23, 19, 0.4);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-hairline);
+  z-index: 30;
+  box-sizing: border-box;
+  will-change: height;
+}
+
+/* 卡片容器：自然流布局，GSAP 测量其 scrollHeight 作为展开目标高度 */
+.card-nav-content {
+  position: relative;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 0.5rem;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  visibility: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.card-nav-panel.open .card-nav-content {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* 单张导航卡（对应本站一个模块锚点） */
+.nav-card {
+  flex: 1 1 0;
+  min-width: 0;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nav-card:hover,
+.nav-card:focus-visible {
+  border-color: var(--color-pine);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* 当前浏览段落高亮（由 IntersectionObserver 的 activeId 映射） */
+.nav-card.is-active {
+  border-color: var(--color-pine);
+  box-shadow: 0 0 0 1px var(--color-pine);
+}
+
+.nav-card-label {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  color: var(--color-ink);
+  padding-right: 22px; /* 给右上角箭头留位 */
+}
+
+.nav-card-sub {
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.nav-card-arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--color-pine);
+}
+
+/* 移动端：卡片纵向堆叠 */
+@media (max-width: 768px) {
+  .card-nav-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0.5rem;
+  }
+
+  .nav-card {
+    min-height: 56px;
+    flex: 1 1 auto;
+  }
+
+  .nav-card-label {
+    font-size: 16px;
+  }
+
+  .nav-card-sub {
+    font-size: 12px;
+  }
+}
+
+/* ============================================================
+   滚动渐变毛玻璃（ArchiveNavbar 注入）
+   - 毛玻璃层 .navbar-glass-overlay 的背景 / 模糊 / 不透明度由 Framer Motion 注入，
+     这里只负责降级与静态细节。
+   ============================================================ */
+.navbar-glass.scrolled {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 减弱动效：去掉描边/阴影过渡 */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-glass.scrolled {
+    transition: none;
+  }
+}
+
+.navbar-glass-overlay {
+  /* 背景色(rgba α 1→0.4) / 模糊(0→12px) / 透明度 由 Framer Motion 随滚动实时驱动 */
+  will-change: opacity, backdrop-filter;
+}
+
+/* 降级：不支持 backdrop-filter 的浏览器，毛玻璃层改为不透明纯色，
+   避免半透明背景下文字看不清（!important 用于覆盖 Tailwind 内联 rgba） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar-glass-overlay {
+    background-color: var(--color-surface) !important;
+  }
+}
+
+/* 降级：悬停面板同理，不支持 backdrop-filter 时回退不透明纯色 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card-nav-panel {
+    background-color: var(--color-surface);
+  }
+}

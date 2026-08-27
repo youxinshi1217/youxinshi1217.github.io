@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="1000" height="750" role="img" aria-label="AI Learning Lab 占位图">
+  <defs>
+    <radialGradient id="glowClay" cx="78%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#C99E6B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#C99E6B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPine" cx="20%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#5C8C7C" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#5C8C7C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 深暖黑底 -->
+  <rect width="1000" height="750" fill="#0d0b08"/>
+  <rect width="1000" height="750" fill="url(#glowClay)"/>
+  <rect width="1000" height="750" fill="url(#glowPine)"/>
+
+  <!-- 极淡档案网格 -->
+  <g stroke="#2A2620" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="125" x2="1000" y2="125"/>
+    <line x1="0" y1="250" x2="1000" y2="250"/>
+    <line x1="0" y1="375" x2="1000" y2="375"/>
+    <line x1="0" y1="500" x2="1000" y2="500"/>
+    <line x1="0" y1="625" x2="1000" y2="625"/>
+    <line x1="250" y1="0" x2="250" y2="750"/>
+    <line x1="500" y1="0" x2="500" y2="750"/>
+    <line x1="750" y1="0" x2="750" y2="750"/>
+  </g>
+
+  <!-- 中央：Prompt 面板 + 学习节点（暗示 AI 工具使用 / 探索记录） -->
+  <g transform="translate(500,300)">
+    <!-- 面板外框 -->
+    <rect x="-150" y="-86" width="300" height="172" rx="14" fill="none" stroke="#2A2620" stroke-width="1.5"/>
+    <rect x="-150" y="-86" width="300" height="172" rx="14" fill="#EDE9E0" fill-opacity="0.02"/>
+    <!-- 顶部小标识点 -->
+    <circle cx="-128" cy="-64" r="4" fill="#C99E6B"/>
+    <circle cx="-110" cy="-64" r="4" fill="#5C8C7C"/>
+    <circle cx="-92" cy="-64" r="4" fill="#A8A297"/>
+    <!-- 文本行（代表 prompt / 笔记） -->
+    <rect x="-128" y="-34" width="220" height="9" rx="4.5" fill="#A8A297" opacity="0.55"/>
+    <rect x="-128" y="-12" width="180" height="9" rx="4.5" fill="#A8A297" opacity="0.4"/>
+    <rect x="-128" y="10" width="200" height="9" rx="4.5" fill="#A8A297" opacity="0.4"/>
+    <!-- 闪烁光标（陶土） -->
+    <rect x="-128" y="32" width="14" height="14" rx="2" fill="#C99E6B"/>
+  </g>
+
+  <!-- 学习节点网络（长青绿，暗示连接/积累） -->
+  <g stroke="#5C8C7C" stroke-width="1.4" opacity="0.7" fill="#5C8C7C">
+    <line x1="500" y1="300" x2="360" y2="210"/>
+    <line x1="500" y1="300" x2="648" y2="214"/>
+    <line x1="500" y1="300" x2="372" y2="408"/>
+    <line x1="500" y1="300" x2="636" y2="404"/>
+    <circle cx="360" cy="210" r="5"/>
+    <circle cx="648" cy="214" r="5"/>
+    <circle cx="372" cy="408" r="5"/>
+    <circle cx="636" cy="404" r="5"/>
+  </g>
+
+  <!-- 标题区 -->
+  <text x="500" y="540" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="4" fill="#EDE9E0">AI Learning Lab</text>
+  <text x="500" y="572" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="6" fill="#C99E6B">EXPLORATION ARCHIVE</text>
+  <text x="500" y="608" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#A8A297">用 AI 工具学习的过程记录</text>
+
+  <!-- 底部占位说明（诚实标注） -->
+  <line x1="330" y1="668" x2="670" y2="668" stroke="#2A2620" stroke-width="1"/>
+  <text x="500" y="700" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#A8A297" opacity="0.7">占位图 · 后续替换为真实截图</text>
+</svg>

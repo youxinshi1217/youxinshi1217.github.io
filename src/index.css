@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Tokens — 依据 site-spec.json (V2.0)
+   全站暗色化（2026-08-24）：深暖黑底 + 浅米白文字 + 低饱和点缀
+   背景由侧向射线（WebGL）驱动；避免过量蓝 / 玻璃 / 霓虹光晕
+   ============================================================ */
+@theme {
+  /* 色板 */
+  --color-canvas: #0d0b08;        /* 页面背景（深暖黑底） */
+  --color-surface: #1a1713;       /* 卡片表面（深暖灰） */
+  --color-ink: #EDE9E0;           /* 主文字（浅米白） */
+  --color-ink-soft: #A8A297;      /* 次要文字（暖灰） */
+  --color-hairline: #2A2620;      /* 分隔线/描边 */
+  --color-pine: #5C8C7C;          /* 长青绿主轴点缀（暗底提亮） */
+  --color-clay: #C99E6B;          /* 陶土辅助点缀（暗底提亮） */
+  --color-pixel: #C2AE6A;         /* 像素彩蛋（低饱和） */
+  --color-ai: #9CAE8A;            /* AI 交互点缀 */
+
+  /* 字体 */
+  --font-serif-cn: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-serif-lat: Georgia, "Times New Roman", serif;
+  --font-sans-lat: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-sans-cn: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+
+  /* 布局 */
+  --content-max: 1040px;
+  --section-pad-top: 88px;
+  --card-gap: 22px;
+
+  /* 卡片（暗色化） */
+  --card-bg: #1a1713;
+  --card-border: 1px solid #2A2620;
+  --card-radius: 10px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  /* 动效原则：轻量辅助阅读，动环境不动脸 */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Hero 首屏入场动画（Phase 4-1 · CSS Animation，总时长约 1s） */
+  --animate-hero-avatar: hero-avatar-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both, hero-breathe 5s ease-in-out 0.5s infinite;
+  --animate-hero-fade-up: hero-fade-up 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+  @keyframes hero-avatar-in {
+    0% { opacity: 0; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes hero-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+  }
+  @keyframes hero-fade-up {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ---------- 全局基础 ---------- */
+html {
+  /* 注意：不在此设 scroll-behavior: smooth —— ScrollSmoother 接管平滑滚动后，
+     原生平滑会与之一冲突，会导致跳动。平滑由 ScrollSmoother 提供。 */
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans-cn);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 视差/横向溢出防护：避免 data-speed 元素引发横向滚动条；
+     overscroll-behavior:none 关闭移动端橡皮筋，防止与平滑滚动打架 */
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* 封面标题用衬线体（克制档案/期刊气质） */
+h1, h2, .font-display-cn {
+  font-family: var(--font-serif-cn);
+  font-weight: 700;
+}
+
+::selection {
+  background-color: rgba(92, 140, 124, 0.28);
+}
+
+/* 平滑滚动的 section 定位补偿（顶部 sticky 导航遮挡） */
+section[id] {
+  scroll-margin-top: calc(var(--nav-h, 64px) + 8px);
+}
+
+/* 减少动态偏好：Hero 动画降级为静态（内容完整可见） */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-avatar,
+  .animate-hero-fade-up {
+    animation: none;
+  }
+}
+
+/* 背景氛围层：暖调微光雾团的极慢漂移（"会呼吸的背景"） */
+@keyframes ambient-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.ambient-glow {
+  animation: ambient-drift 90s ease-in-out infinite;
+  animation-play-state: var(--amb-drift-play, running);
+  will-change: transform;
+}
+
+/* 视觉调参变量（由开发期 DesignTuner 实时改写，冻结后并入此处默认值） */
+:root {
+  --amb-grid-opacity: 0.5;
+  --amb-glow-1: 0.1; /* pine 暖雾 */
+  --amb-glow-2: 0.1; /* clay 暖雾 */
+  --amb-glow-3: 0.08; /* ai 暖雾 */
+  --amb-noise-opacity: 0.04; /* 纸纹颗粒 */
+  --amb-drift-play: running; /* paused 关闭漂移 */
+
+  /* 顶部条高度基准（导航栏 fixed 脱离文档流，Hero 用此补回首屏偏移） */
+  --nav-h: 64px;
+
+  --card-lift: -2px; /* 负值=向上抬升 */
+  --card-hover-border: rgba(92, 140, 124, 0.7); /* pine 描边（暗底提亮） */
+  --card-shadow-alpha: 0.55; /* 暗底阴影透明度 */
+}
+
+/* 卡片 hover 微交互（变量驱动，供 DesignTuner 实时调节） */
+.archive-card-interactive:hover {
+  transform: translateY(var(--card-lift));
+  border-color: var(--card-hover-border);
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, var(--card-shadow-alpha));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow {
+    animation: none;
+  }
+}
