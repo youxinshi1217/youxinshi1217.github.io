@@ -1,5 +1,6 @@
 import ArchiveCard from '../ui/ArchiveCard'
 import TitleBadge from '../ui/TitleBadge'
+import ImageCarousel from '../ImageCarousel'
 
 // ProjectCard —— Works 项目档案业务卡（Phase 2-A-2）
 // 定位：知道"项目档案"结构的业务卡；内部套 ArchiveCard 吃基础视觉，承载 content/image/tags 三段固定骨架
@@ -55,7 +56,9 @@ export default function ProjectCard({ project }) {
 
         {/* image：项目图片区（证明项目真实存在；无图时渲染克制约占位） */}
         <div className="min-h-[220px] border-t border-hairline bg-canvas md:border-l md:border-t-0">
-          {project.image ? (
+          {project.gallery && project.gallery.length > 0 ? (
+            <ImageCarousel images={project.gallery} alt={project.imageAlt} />
+          ) : project.image ? (
             <img
               src={project.image}
               alt={project.imageAlt}

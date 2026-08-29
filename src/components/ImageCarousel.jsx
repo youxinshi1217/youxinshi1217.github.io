@@ -1,0 +1,173 @@
+import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import './ImageCarousel.css'
+
+// ImageCarousel —— AI Learning Lab 探索记录轮播（Phase 专题）
+// 行为：自动播放 3s/张；悬停暂停、离开续播；点击放大灯箱（ESC/点遮罩/←→ 关闭切换）；圆点+箭头导航
+// 降级：prefers-reduced-motion 下关闭自动播放与切换动画；非当前帧懒加载，避免 35 张拖慢首屏
+export default function ImageCarousel({ images, alt = '' }) {
+  const reduceMotion = useReducedMotion()
+  const [current, setCurrent] = useState(0)
+  const [lightbox, setLightbox] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const count = images.length
+
+  const go = useCallback(
+    (dir) => setCurrent((c) => (c + dir + count) % count),
+    [count],
+  )
+
+  // 自动播放：3s/张；reduced-motion、悬停、灯箱开启 任一成立时暂停
+  useEffect(() => {
+    if (reduceMotion || paused || lightbox || count <= 1) return
+    const id = setInterval(() => setCurrent((c) => (c + 1) % count), 3000)
+    return () => clearInterval(id)
+  }, [reduceMotion, paused, lightbox, count])
+
+  // 灯箱内键盘：ESC 关闭、←→ 切换
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(false)
+      else if (e.key === 'ArrowLeft') go(-1)
+      else if (e.key === 'ArrowRight') go(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox, go])
+
+  return (
+    <div
+      className="ailab-carousel relative h-full min-h-[260px] w-full bg-canvas"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* 主图区：点击放大 */}
+      <button
+        type="button"
+        className="block h-full w-full cursor-zoom-in focus:outline-none"
+        onClick={() => setLightbox(true)}
+        aria-label={`放大查看第 ${current + 1} / ${count} 张`}
+      >
+        <AnimatePresence initial={false} mode="wait">
+          <motion.img
+            key={current}
+            src={images[current]}
+            alt={`${alt}（第 ${current + 1} 张）`}
+            loading={current === 0 ? 'eager' : 'lazy'}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35 }}
+            className="h-full w-full object-contain"
+            draggable={false}
+          />
+        </AnimatePresence>
+      </button>
+
+      {/* 左右箭头 */}
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="上一张"
+            className="ailab-carousel__arrow ailab-carousel__arrow--left"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="下一张"
+            className="ailab-carousel__arrow ailab-carousel__arrow--right"
+          >
+            ›
+          </button>
+        </>
+      )}
+
+      {/* 圆点导航 */}
+      {count > 1 && (
+        <div className="ailab-carousel__dots">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={`跳到第 ${i + 1} 张`}
+              className={`ailab-carousel__dot ${i === current ? 'is-active' : ''}`}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* 计数 */}
+      <div className="ailab-carousel__count">
+        {current + 1} / {count}
+      </div>
+
+      {/* 灯箱 */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            className="ailab-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            onClick={() => setLightbox(false)}
+          >
+            <button
+              type="button"
+              className="ailab-lightbox__close"
+              aria-label="关闭"
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightbox(false)
+              }}
+            >
+              ×
+            </button>
+            <img
+              src={images[current]}
+              alt={`${alt}（第 ${current + 1} 张，放大查看）`}
+              className="ailab-lightbox__img"
+              draggable={false}
+              onClick={(e) => e.stopPropagation()}
+            />
+            {count > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="ailab-lightbox__arrow ailab-lightbox__arrow--left"
+                  aria-label="上一张"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    go(-1)
+                  }}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="ailab-lightbox__arrow ailab-lightbox__arrow--right"
+                  aria-label="下一张"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    go(1)
+                  }}
+                >
+                  ›
+                </button>
+              </>
+            )}
+            <div className="ailab-lightbox__count">
+              {current + 1} / {count}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}

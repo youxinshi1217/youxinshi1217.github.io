@@ -174,6 +174,17 @@ export const works = {
       tags: ['LLM', 'Prompt', 'AIGC', 'Agent'],
       image: '/ai-lab-placeholder.svg',
       imageAlt: 'AI Learning Lab 探索记录（占位图，后续替换为真实截图）',
+      // AI Learning Lab 探索记录轮播：35 张真实截图（19 numbered + 16 续，交错叙事序）
+      // 对应 public/ai-lab/01.webp … 35.webp；由 ImageCarousel 组件承载；占位图 image 保留作兜底
+      gallery: [
+        '/ai-lab/01.webp', '/ai-lab/02.webp', '/ai-lab/03.webp', '/ai-lab/04.webp', '/ai-lab/05.webp',
+        '/ai-lab/06.webp', '/ai-lab/07.webp', '/ai-lab/08.webp', '/ai-lab/09.webp', '/ai-lab/10.webp',
+        '/ai-lab/11.webp', '/ai-lab/12.webp', '/ai-lab/13.webp', '/ai-lab/14.webp', '/ai-lab/15.webp',
+        '/ai-lab/16.webp', '/ai-lab/17.webp', '/ai-lab/18.webp', '/ai-lab/19.webp', '/ai-lab/20.webp',
+        '/ai-lab/21.webp', '/ai-lab/22.webp', '/ai-lab/23.webp', '/ai-lab/24.webp', '/ai-lab/25.webp',
+        '/ai-lab/26.webp', '/ai-lab/27.webp', '/ai-lab/28.webp', '/ai-lab/29.webp', '/ai-lab/30.webp',
+        '/ai-lab/31.webp', '/ai-lab/32.webp', '/ai-lab/33.webp', '/ai-lab/34.webp', '/ai-lab/35.webp',
+      ],
     },
   ],
 }
