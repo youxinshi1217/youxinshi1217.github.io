@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import './ImageCarousel.css'
 
 // ImageCarousel —— AI Learning Lab 探索记录轮播（Phase 专题）
-// 行为：自动播放 3s/张；悬停暂停、离开续播；点击放大灯箱（ESC/点遮罩/←→ 关闭切换）；圆点+箭头导航
+// 行为：自动播放 3s/张；悬停暂停、离开续播；点击放大灯箱（全屏、ESC/点遮罩/←→ 关闭切换）；圆点+箭头导航
+// 灯箱用 createPortal 渲染到 document.body，避免被 #smooth-content 的 transform 包含块困住（fixed 全屏层被裁切/错位），与证书墙 DriftWall 同款
 // 降级：prefers-reduced-motion 下关闭自动播放与切换动画；非当前帧懒加载，避免 35 张拖慢首屏
 export default function ImageCarousel({ images, alt = '' }) {
   const reduceMotion = useReducedMotion()
@@ -35,6 +37,16 @@ export default function ImageCarousel({ images, alt = '' }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [lightbox, go])
+
+  // 打开灯箱时锁定背景滚动，避免放大时底层页面滚动（与证书墙一致）
+  useEffect(() => {
+    if (!lightbox) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [lightbox])
 
   return (
     <div
@@ -107,9 +119,10 @@ export default function ImageCarousel({ images, alt = '' }) {
         {current + 1} / {count}
       </div>
 
-      {/* 灯箱 */}
-      <AnimatePresence>
-        {lightbox && (
+      {/* 灯箱：createPortal 到 document.body，跳出 ScrollSmoother 的 transform 包含块（与证书墙 DriftWall 同款） */}
+      {createPortal(
+        <AnimatePresence>
+          {lightbox && (
           <motion.div
             className="ailab-lightbox"
             initial={{ opacity: 0 }}
@@ -166,8 +179,10 @@ export default function ImageCarousel({ images, alt = '' }) {
               {current + 1} / {count}
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
     </div>
   )
 }
