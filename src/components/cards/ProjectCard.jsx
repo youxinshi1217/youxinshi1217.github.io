@@ -54,17 +54,26 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
-        {/* image：项目图片区（证明项目真实存在；无图时渲染克制约占位） */}
+        {/* image：项目图片区（证明项目真实存在；支持 gallery/images/image 三种格式 + 占位兜底） */}
         <div className="min-h-[220px] border-t border-hairline bg-canvas md:border-l md:border-t-0">
           {project.gallery && project.gallery.length > 0 ? (
-            <ImageCarousel images={project.gallery} alt={project.imageAlt} />
+            // 格式 A：纯 URL 字符串数组（AI Learning Lab 等已有图集）
+            <ImageCarousel images={project.gallery} alt={project.imageAlt || project.name} />
+          ) : project.images && project.images.length > 0 ? (
+            // 格式 B：对象数组 { src, alt, caption }（双人坦克对战等新项目）
+            <ImageCarousel
+              images={project.images.map((img) => img.src)}
+              alt={project.name}
+            />
           ) : project.image ? (
+            // 格式 C：单张图片（兼容旧数据）
             <img
               src={project.image}
               alt={project.imageAlt}
               className="h-full w-full object-cover"
             />
           ) : (
+            // 兜底：无图占位
             <div className="flex h-full min-h-[220px] flex-col items-center justify-center gap-2 p-6">
               <span className="text-xs tracking-wide text-ink-soft">项目截图</span>
               <span className="text-xs text-ink-soft/70">

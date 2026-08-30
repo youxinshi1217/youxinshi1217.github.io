@@ -65,7 +65,7 @@ export const journey = {
     {
       chapter: '04',
       title: '实践尝试',
-      description: '基于 Python 开发 AI 辅助坦克大战，探索游戏逻辑、碰撞检测与算法设计。',
+      description: '基于 Python 开发双人对战坦克游戏（AI 辅助编程），探索游戏逻辑、碰撞检测与算法设计。',
       keywords: ['尝试', '实践'],
     },
     {
@@ -114,22 +114,26 @@ export const works = {
       id: 'project-01',
       archivedTag: 'PROJECT 01',
       featured: true,
-      statusLabel: 'AI 游戏开发实践',
-      name: 'AI Tank Battle',
-      subtitle: 'AI 辅助开发的坦克大战',
-      oneLiner: '把对 AI 的兴趣，落地为一个可运行的坦克对战小游戏。',
+      statusLabel: '双人对战游戏开发',
+      name: '双人坦克对战',
+      subtitle: '双人对战的坦克小游戏（AI 辅助编程实现）',
+      oneLiner: '把对游戏开发的兴趣，落地为一个可运行的双人对战坦克小游戏。',
       // 探索的问题：为什么做
       problem:
-        '对 AI 与游戏逻辑结合的第一次动手尝试——想让角色具备可理解的智能行为，而非简单的脚本。',
+        '第一次动手把游戏想法变成现实——用 Python 实现双人操控、地图与碰撞，理解游戏逻辑与实时交互。',
       // 实践过程：如何尝试解决
       process:
-        '使用 Python + AI 辅助编程逐步搭建：先实现角色控制与地图，再探索碰撞检测与基础 AI 行为，反复调试与迭代。',
+        '使用 Python + AI 辅助编程逐步搭建：先实现双人角色控制与地图，再实现碰撞检测与对战逻辑，反复调试与迭代。',
       // 项目收获：获得什么成长
       outcome:
-        '第一次尝试把一个游戏想法从设计推进到实际实现，并在 AI 行为、碰撞检测与迭代调试中积累初步经验。',
-      tags: ['Python', 'AI 辅助开发', '游戏逻辑', '碰撞检测', '算法设计'],
-      image: null,
-      imageAlt: 'AI Tank Battle 截图',
+        '第一次尝试把一个游戏想法从设计推进到实际实现，并在碰撞检测、对战逻辑与迭代调试中积累初步经验。',
+      tags: ['Python', 'Pygame', '双人对战', '游戏逻辑', '碰撞检测', '状态机'],
+      images: [
+        { src: '/works/ai-tank-battle/01-main-menu.png', alt: '坦克大战主菜单', caption: '主菜单' },
+        { src: '/works/ai-tank-battle/02-mode-select.png', alt: '双人模式选择', caption: '模式选择' },
+        { src: '/works/ai-tank-battle/03-map-select.png', alt: '地图选择界面', caption: '地图选择' },
+        { src: '/works/ai-tank-battle/04-gameplay.png', alt: '双人对战实机画面', caption: '实机对战' },
+      ],
     },
     {
       id: 'project-02',
@@ -156,7 +160,7 @@ export const works = {
           title: 'AI 辅助开发实践',
           focus: 'AI参与软件工程流程',
           summary:
-            '在 AI Tank Battle 开发过程中，与 AI 共同进行需求讨论、功能规划、代码实现、Build 验证和问题优化，探索 AI 在真实开发流程中的辅助价值。',
+            '在坦克大战开发过程中，与 AI 共同进行需求讨论、功能规划、代码实现、Build 验证和问题优化，探索 AI 在真实开发流程中的辅助价值。',
         },
         {
           title: 'AI Agent 应用探索',
@@ -285,7 +289,7 @@ export const aiDesk = {
       question: '你做过哪些实践？',
       intent: 'works',
       answer:
-        '我用 Python 结合 AI 辅助编程开发了坦克大战游戏，并在 AI Learning Lab 中持续记录大模型应用的学习实践。',
+        '我用 Python 结合 AI 辅助编程开发了双人对战坦克游戏，并在 AI Learning Lab 中持续记录大模型应用的学习实践。',
       link: '查看我的实践项目',
       target: '#works',
     },
