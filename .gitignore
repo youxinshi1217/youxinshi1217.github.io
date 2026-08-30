@@ -12,6 +12,8 @@ dist
 dist-ssr
 dist_old_*/
 dist-verify
+dist-lb/
+_buildcheck/
 .bc
 *.local
 
