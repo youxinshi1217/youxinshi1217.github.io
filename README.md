@@ -1,4 +1,4 @@
-# archive-site — AI × IoT 成长档案网站
+# archive-site — AI × IoT 成长档案网站：https://youxinshi1217.github.io/ 
 
 梁家睿 · AI × IoT 成长档案个人网站前端工程（考核用 AI 个人简历选拔）。
 
