@@ -1,6 +1,6 @@
 # archive-site — AI × IoT 成长档案网站：https://youxinshi1217.github.io/ 
 
-梁家睿 · AI × IoT 成长档案个人网站前端工程（考核用 AI 个人简历选拔）。
+梁家睿 · AI × IoT 成长档案个人网站前端工程。
 
 - 框架：React 18 + Vite
 - 样式：Tailwind CSS v4（设计 token 见 `src/index.css` 的 `@theme`）
