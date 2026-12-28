@@ -34,7 +34,12 @@ export const hero = {
     },
   ],
   // 头像：Hero 用真人照（非机器人脸）。src 置 null 时渲染克制约占位卡
-  avatar: { src: '/hero.png', alt: '梁家睿头像' },
+  avatar: {
+    src: '/hero-960.webp',
+    srcSet: '/hero-480.webp 480w, /hero-960.webp 960w',
+    sizes: '(max-width: 768px) 90vw, 480px',
+    alt: '梁家睿头像',
+  },
 }
 
 // Journey 成长轨迹 —— 映射 site-spec.json V2.0 section id: journey
@@ -129,10 +134,34 @@ export const works = {
         '第一次尝试把一个游戏想法从设计推进到实际实现，并在碰撞检测、对战逻辑与迭代调试中积累初步经验。',
       tags: ['Python', 'Pygame', '双人对战', '游戏逻辑', '碰撞检测', '状态机'],
       images: [
-        { src: '/works/ai-tank-battle/01-main-menu.png', alt: '坦克大战主菜单', caption: '主菜单' },
-        { src: '/works/ai-tank-battle/02-mode-select.png', alt: '双人模式选择', caption: '模式选择' },
-        { src: '/works/ai-tank-battle/03-map-select.png', alt: '地图选择界面', caption: '地图选择' },
-        { src: '/works/ai-tank-battle/04-gameplay.png', alt: '双人对战实机画面', caption: '实机对战' },
+        {
+          src: '/works/ai-tank-battle/01-main-menu-1000.webp',
+          srcSet: '/works/ai-tank-battle/01-main-menu-640.webp 640w, /works/ai-tank-battle/01-main-menu-1000.webp 1000w',
+          sizes: '(max-width: 768px) 100vw, 460px',
+          alt: '坦克大战主菜单',
+          caption: '主菜单',
+        },
+        {
+          src: '/works/ai-tank-battle/02-mode-select-1000.webp',
+          srcSet: '/works/ai-tank-battle/02-mode-select-640.webp 640w, /works/ai-tank-battle/02-mode-select-1000.webp 1000w',
+          sizes: '(max-width: 768px) 100vw, 460px',
+          alt: '双人模式选择',
+          caption: '模式选择',
+        },
+        {
+          src: '/works/ai-tank-battle/03-map-select-1000.webp',
+          srcSet: '/works/ai-tank-battle/03-map-select-640.webp 640w, /works/ai-tank-battle/03-map-select-1000.webp 1000w',
+          sizes: '(max-width: 768px) 100vw, 460px',
+          alt: '地图选择界面',
+          caption: '地图选择',
+        },
+        {
+          src: '/works/ai-tank-battle/04-gameplay-1000.webp',
+          srcSet: '/works/ai-tank-battle/04-gameplay-640.webp 640w, /works/ai-tank-battle/04-gameplay-1000.webp 1000w',
+          sizes: '(max-width: 768px) 100vw, 460px',
+          alt: '双人对战实机画面',
+          caption: '实机对战',
+        },
       ],
     },
     {
@@ -181,13 +210,13 @@ export const works = {
       // AI Learning Lab 探索记录轮播：35 张真实截图（19 numbered + 16 续，交错叙事序）
       // 对应 public/ai-lab/01.webp … 35.webp；由 ImageCarousel 组件承载；占位图 image 保留作兜底
       gallery: [
-        '/ai-lab/01.webp', '/ai-lab/02.webp', '/ai-lab/03.webp', '/ai-lab/04.webp', '/ai-lab/05.webp',
-        '/ai-lab/06.webp', '/ai-lab/07.webp', '/ai-lab/08.webp', '/ai-lab/09.webp', '/ai-lab/10.webp',
-        '/ai-lab/11.webp', '/ai-lab/12.webp', '/ai-lab/13.webp', '/ai-lab/14.webp', '/ai-lab/15.webp',
-        '/ai-lab/16.webp', '/ai-lab/17.webp', '/ai-lab/18.webp', '/ai-lab/19.webp', '/ai-lab/20.webp',
-        '/ai-lab/21.webp', '/ai-lab/22.webp', '/ai-lab/23.webp', '/ai-lab/24.webp', '/ai-lab/25.webp',
-        '/ai-lab/26.webp', '/ai-lab/27.webp', '/ai-lab/28.webp', '/ai-lab/29.webp', '/ai-lab/30.webp',
-        '/ai-lab/31.webp', '/ai-lab/32.webp', '/ai-lab/33.webp', '/ai-lab/34.webp', '/ai-lab/35.webp',
+        { src: '/ai-lab/01.webp', thumb: '/ai-lab/thumb/01.webp' }, { src: '/ai-lab/02.webp', thumb: '/ai-lab/thumb/02.webp' }, { src: '/ai-lab/03.webp', thumb: '/ai-lab/thumb/03.webp' }, { src: '/ai-lab/04.webp', thumb: '/ai-lab/thumb/04.webp' }, { src: '/ai-lab/05.webp', thumb: '/ai-lab/thumb/05.webp' },
+        { src: '/ai-lab/06.webp', thumb: '/ai-lab/thumb/06.webp' }, { src: '/ai-lab/07.webp', thumb: '/ai-lab/thumb/07.webp' }, { src: '/ai-lab/08.webp', thumb: '/ai-lab/thumb/08.webp' }, { src: '/ai-lab/09.webp', thumb: '/ai-lab/thumb/09.webp' }, { src: '/ai-lab/10.webp', thumb: '/ai-lab/thumb/10.webp' },
+        { src: '/ai-lab/11.webp', thumb: '/ai-lab/thumb/11.webp' }, { src: '/ai-lab/12.webp', thumb: '/ai-lab/thumb/12.webp' }, { src: '/ai-lab/13.webp', thumb: '/ai-lab/thumb/13.webp' }, { src: '/ai-lab/14.webp', thumb: '/ai-lab/thumb/14.webp' }, { src: '/ai-lab/15.webp', thumb: '/ai-lab/thumb/15.webp' },
+        { src: '/ai-lab/16.webp', thumb: '/ai-lab/thumb/16.webp' }, { src: '/ai-lab/17.webp', thumb: '/ai-lab/thumb/17.webp' }, { src: '/ai-lab/18.webp', thumb: '/ai-lab/thumb/18.webp' }, { src: '/ai-lab/19.webp', thumb: '/ai-lab/thumb/19.webp' }, { src: '/ai-lab/20.webp', thumb: '/ai-lab/thumb/20.webp' },
+        { src: '/ai-lab/21.webp', thumb: '/ai-lab/thumb/21.webp' }, { src: '/ai-lab/22.webp', thumb: '/ai-lab/thumb/22.webp' }, { src: '/ai-lab/23.webp', thumb: '/ai-lab/thumb/23.webp' }, { src: '/ai-lab/24.webp', thumb: '/ai-lab/thumb/24.webp' }, { src: '/ai-lab/25.webp', thumb: '/ai-lab/thumb/25.webp' },
+        { src: '/ai-lab/26.webp', thumb: '/ai-lab/thumb/26.webp' }, { src: '/ai-lab/27.webp', thumb: '/ai-lab/thumb/27.webp' }, { src: '/ai-lab/28.webp', thumb: '/ai-lab/thumb/28.webp' }, { src: '/ai-lab/29.webp', thumb: '/ai-lab/thumb/29.webp' }, { src: '/ai-lab/30.webp', thumb: '/ai-lab/thumb/30.webp' },
+        { src: '/ai-lab/31.webp', thumb: '/ai-lab/thumb/31.webp' }, { src: '/ai-lab/32.webp', thumb: '/ai-lab/thumb/32.webp' }, { src: '/ai-lab/33.webp', thumb: '/ai-lab/thumb/33.webp' }, { src: '/ai-lab/34.webp', thumb: '/ai-lab/thumb/34.webp' }, { src: '/ai-lab/35.webp', thumb: '/ai-lab/thumb/35.webp' },
       ],
     },
   ],

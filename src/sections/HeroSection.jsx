@@ -88,7 +88,9 @@ export default function HeroSection() {
             handle="liangjiarui"
             status="Online"
             contactText="联系我"
-            avatarUrl="/hero.png"
+            avatarUrl={hero.avatar.src}
+            avatarSrcSet={hero.avatar.srcSet}
+            avatarSizes={hero.avatar.sizes}
             showUserInfo
             enableTilt
             enableMobileTilt

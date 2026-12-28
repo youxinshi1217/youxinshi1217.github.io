@@ -9,12 +9,14 @@
       content="梁家睿 · AI × IoT 成长档案 — 记录从兴趣探索到工程实践的真实成长轨迹"
     />
     <title>梁家睿 · AI × IoT 成长档案</title>
-    <!-- 克制档案/期刊系字体 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 字体已自托管（public/fonts），首屏头像预加载 -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/hero-960.webp"
+      imagesrcset="/hero-480.webp 480w, /hero-960.webp 960w"
+      imagesizes="(max-width: 768px) 90vw, 480px"
+      fetchpriority="high"
     />
   </head>
   <body>

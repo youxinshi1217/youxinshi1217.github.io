@@ -62,7 +62,7 @@ export default function ProjectCard({ project }) {
           ) : project.images && project.images.length > 0 ? (
             // 格式 B：对象数组 { src, alt, caption }（双人坦克对战等新项目）
             <ImageCarousel
-              images={project.images.map((img) => img.src)}
+              images={project.images}
               alt={project.name}
             />
           ) : project.image ? (
@@ -70,6 +70,8 @@ export default function ProjectCard({ project }) {
             <img
               src={project.image}
               alt={project.imageAlt}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           ) : (

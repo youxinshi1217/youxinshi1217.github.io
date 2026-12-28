@@ -296,7 +296,7 @@ const DriftWall = ({
   const handleTileClick = useCallback(
     (e, item) => {
       if (lightbox) return // 已打开则不重复触发
-      setLightbox({ image: item.image, alt: item.alt })
+      setLightbox({ image: item.image || item.thumb, alt: item.alt })
     },
     [lightbox],
   )
@@ -322,10 +322,13 @@ const DriftWall = ({
     const inner = (
       <span className="drift-wall__inner">
         <img
-          src={item.image}
+          src={item.thumb || item.image}
           alt={item.alt ?? ''}
+          width={340}
+          height={227}
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           draggable={false}
           onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
         />
@@ -434,6 +437,7 @@ const DriftWall = ({
               src={lightbox.image}
               alt={lightbox.alt}
               className="cert-lightbox__img"
+              decoding="async"
               onClick={(e) => e.stopPropagation()}
             />
             <p className="cert-lightbox__caption">{lightbox.alt}</p>

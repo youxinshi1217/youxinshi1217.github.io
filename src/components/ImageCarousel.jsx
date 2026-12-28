@@ -13,6 +13,10 @@ export default function ImageCarousel({ images, alt = '' }) {
   const [lightbox, setLightbox] = useState(false)
   const [paused, setPaused] = useState(false)
   const count = images.length
+  const currentItem = (() => {
+    const item = images[current]
+    return typeof item === 'string' ? { src: item } : item
+  })()
 
   const go = useCallback(
     (dir) => setCurrent((c) => (c + dir + count) % count),
@@ -25,6 +29,15 @@ export default function ImageCarousel({ images, alt = '' }) {
     const id = setInterval(() => setCurrent((c) => (c + 1) % count), 3000)
     return () => clearInterval(id)
   }, [reduceMotion, paused, lightbox, count])
+
+  // 预取下一张，避免自动播放切换时出现空白
+  useEffect(() => {
+    if (count <= 1) return
+    const next = images[(current + 1) % count]
+    const url = typeof next === 'string' ? next : lightbox ? next.full || next.src : next.thumb || next.src
+    const img = new Image()
+    img.src = url
+  }, [current, images, count, lightbox])
 
   // 灯箱内键盘：ESC 关闭、←→ 切换
   useEffect(() => {
@@ -64,9 +77,12 @@ export default function ImageCarousel({ images, alt = '' }) {
         <AnimatePresence initial={false} mode="wait">
           <motion.img
             key={current}
-            src={images[current]}
+            src={currentItem.thumb || currentItem.src}
+            srcSet={currentItem.srcSet}
+            sizes={currentItem.sizes}
             alt={`${alt}（第 ${current + 1} 张）`}
-            loading={current === 0 ? 'eager' : 'lazy'}
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -143,9 +159,10 @@ export default function ImageCarousel({ images, alt = '' }) {
               ×
             </button>
             <img
-              src={images[current]}
+              src={currentItem.full || currentItem.src}
               alt={`${alt}（第 ${current + 1} 张，放大查看）`}
               className="ailab-lightbox__img"
+              decoding="async"
               draggable={false}
               onClick={(e) => e.stopPropagation()}
             />

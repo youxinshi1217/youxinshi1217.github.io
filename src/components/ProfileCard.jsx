@@ -17,6 +17,8 @@ const adjust = (v, fMin, fMax, tMin, tMax) => round(tMin + ((tMax - tMin) * (v -
 
 const ProfileCardComponent = ({
   avatarUrl = '<Placeholder for avatar URL>',
+  avatarSrcSet = undefined,
+  avatarSizes = undefined,
   iconUrl = '<Placeholder for icon URL>',
   grainUrl = '<Placeholder for grain URL>',
   innerGradient = undefined,
@@ -316,8 +318,14 @@ const ProfileCardComponent = ({
               <img
                 className="avatar"
                 src={avatarUrl}
+                srcSet={avatarSrcSet}
+                sizes={avatarSizes}
                 alt={`${name || 'User'} avatar`}
-                loading="lazy"
+                width={960}
+                height={960}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 onError={e => {
                   const t = e.target;
                   t.style.display = 'none';
@@ -329,8 +337,11 @@ const ProfileCardComponent = ({
                     <div className="pc-mini-avatar">
                       <img
                         src={miniAvatarUrl || avatarUrl}
+                        srcSet={avatarSrcSet}
+                        sizes="40px"
                         alt={`${name || 'User'} mini avatar`}
                         loading="lazy"
+                        decoding="async"
                         onError={e => {
                           const t = e.target;
                           t.style.opacity = '0.5';
