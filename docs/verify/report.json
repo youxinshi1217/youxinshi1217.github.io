@@ -1,0 +1,505 @@
+{
+  "generatedAt": "2026-08-25T16:02:18.613Z",
+  "pageUrl": "http://127.0.0.1:4173/",
+  "scrollHeight": 6854,
+  "viewportHeight": 758,
+  "maxScroll": 6096,
+  "depthBlurBlockCount": 28,
+  "criteria": {
+    "pageNeverFullyClear": true,
+    "noLongDeadStretch": true,
+    "maxDeadSpanPx": 0,
+    "deadSpanThresholdPx": 400
+  },
+  "pass": true,
+  "positions": [
+    {
+      "y": 0,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 0,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 1,
+      "inViewMaxBlur": 9.61,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 1,
+      "inViewMaxBlur": 7.66,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 1,
+      "inViewMaxBlur": 7.66,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 7.92,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 12.38,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 7.02,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 7.51,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 10.84,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 2.73,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 1000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 10.43,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 1100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 8,
+      "inViewMaxBlur": 13.8,
+      "blurredVisibleCount": 5
+    },
+    {
+      "y": 1200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 7.21,
+      "blurredVisibleCount": 4
+    },
+    {
+      "y": 1300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 10.11,
+      "blurredVisibleCount": 4
+    },
+    {
+      "y": 1400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 7.43,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 1500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 3.94,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 1600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 12.05,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 1700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 12.11,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 1800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 12.78,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 1900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 5.51,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 2000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 0.1,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 2100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 11.31,
+      "blurredVisibleCount": 3
+    },
+    {
+      "y": 2200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 2300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 10.44,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 2400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 5.13,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 2500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 2600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 2700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0.1,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 2800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 5.4,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 2900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 10.92,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 3000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 4.36,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 3100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 3200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 3300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0.78,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 3400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 13.01,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 3500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 11.19,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 3600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 13.18,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 3700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 7.48,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 3800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 2,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 3900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 5.15,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 4000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 10.67,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 4100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 2,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 4200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 7.85,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 4300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 12.78,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 4400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 3,
+      "inViewMaxBlur": 0.53,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 4500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 13.93,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 4600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 6.28,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 4700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 5.18,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 4800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 10,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 4900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 7.66,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 5000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 11.33,
+      "blurredVisibleCount": 4
+    },
+    {
+      "y": 5100,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 10.88,
+      "blurredVisibleCount": 5
+    },
+    {
+      "y": 5200,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 13.03,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 5300,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 5,
+      "inViewMaxBlur": 0.65,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 5400,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 8.14,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 5500,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 6,
+      "inViewMaxBlur": 13.83,
+      "blurredVisibleCount": 1
+    },
+    {
+      "y": 5600,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 9.77,
+      "blurredVisibleCount": 3
+    },
+    {
+      "y": 5700,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 5.53,
+      "blurredVisibleCount": 2
+    },
+    {
+      "y": 5800,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 7,
+      "inViewMaxBlur": 7.74,
+      "blurredVisibleCount": 3
+    },
+    {
+      "y": 5900,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    },
+    {
+      "y": 6000,
+      "blockCount": 28,
+      "globalMaxBlur": 14,
+      "inViewCount": 4,
+      "inViewMaxBlur": 0,
+      "blurredVisibleCount": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.side-rays-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* 让射线在亮色主题下更柔和，暗色主题下更通透 */
+:root:not(.dark) .side-rays-container {
+  opacity: 0.5;
+}
+
+.dark .side-rays-container {
+  opacity: 1;
+}

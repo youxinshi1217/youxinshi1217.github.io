@@ -1,0 +1,659 @@
+[
+  {
+    "y": 0,
+    "data": {
+      "vh": 900,
+      "scrollY": 0,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 0,
+          "top": 65,
+          "bottom": 693,
+          "coversCenter": true,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 6.09,
+          "top": 693,
+          "bottom": 1625,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": 1625,
+          "bottom": 2191,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 14,
+          "top": 2191,
+          "bottom": 4058,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": 4058,
+          "bottom": 4892,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": 4892,
+          "bottom": 5493,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 5493,
+          "bottom": 5996,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 5996,
+          "bottom": 6487,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 800,
+    "data": {
+      "vh": 900,
+      "scrollY": 800,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -735,
+          "bottom": -107,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 0,
+          "top": -107,
+          "bottom": 825,
+          "coversCenter": true,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 10.42,
+          "top": 825,
+          "bottom": 1391,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 14,
+          "top": 1391,
+          "bottom": 3258,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": 3258,
+          "bottom": 4092,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": 4092,
+          "bottom": 4693,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 4693,
+          "bottom": 5196,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 5196,
+          "bottom": 5687,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 1600,
+    "data": {
+      "vh": 900,
+      "scrollY": 1600,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -1535,
+          "bottom": -907,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 13.04,
+          "top": -907,
+          "bottom": 25,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 0,
+          "top": 25,
+          "bottom": 591,
+          "coversCenter": true,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 6.18,
+          "top": 591,
+          "bottom": 2458,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": 2458,
+          "bottom": 3292,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": 3292,
+          "bottom": 3893,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 3893,
+          "bottom": 4396,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 4396,
+          "bottom": 4887,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 2400,
+    "data": {
+      "vh": 900,
+      "scrollY": 2400,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -2335,
+          "bottom": -1707,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -1707,
+          "bottom": -775,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -775,
+          "bottom": -209,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 0,
+          "top": -209,
+          "bottom": 1658,
+          "coversCenter": true,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": 1658,
+          "bottom": 2492,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": 2492,
+          "bottom": 3093,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 3093,
+          "bottom": 3596,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 3596,
+          "bottom": 4087,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 3200,
+    "data": {
+      "vh": 900,
+      "scrollY": 3200,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -3135,
+          "bottom": -2507,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -2507,
+          "bottom": -1575,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -1575,
+          "bottom": -1009,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 0,
+          "top": -1009,
+          "bottom": 858,
+          "coversCenter": true,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 12.3,
+          "top": 858,
+          "bottom": 1692,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": 1692,
+          "bottom": 2293,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 2293,
+          "bottom": 2796,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 2796,
+          "bottom": 3287,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 4000,
+    "data": {
+      "vh": 900,
+      "scrollY": 4000,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -3935,
+          "bottom": -3307,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -3307,
+          "bottom": -2375,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -2375,
+          "bottom": -1809,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 12.53,
+          "top": -1809,
+          "bottom": 58,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 0,
+          "top": 58,
+          "bottom": 892,
+          "coversCenter": true,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 13.63,
+          "top": 892,
+          "bottom": 1493,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 14,
+          "top": 1493,
+          "bottom": 1996,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 1996,
+          "bottom": 2487,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 4800,
+    "data": {
+      "vh": 900,
+      "scrollY": 4800,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -4735,
+          "bottom": -4107,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -4107,
+          "bottom": -3175,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -3175,
+          "bottom": -2609,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 14,
+          "top": -2609,
+          "bottom": -742,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 10.29,
+          "top": -742,
+          "bottom": 92,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 0,
+          "top": 92,
+          "bottom": 693,
+          "coversCenter": true,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 3.67,
+          "top": 693,
+          "bottom": 1196,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 14,
+          "top": 1196,
+          "bottom": 1687,
+          "coversCenter": false,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 5600,
+    "data": {
+      "vh": 900,
+      "scrollY": 5600,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -5535,
+          "bottom": -4907,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -4907,
+          "bottom": -3975,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -3975,
+          "bottom": -3409,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 14,
+          "top": -3409,
+          "bottom": -1542,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": -1542,
+          "bottom": -708,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": -708,
+          "bottom": -107,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 0,
+          "top": -107,
+          "bottom": 396,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 0,
+          "top": 396,
+          "bottom": 887,
+          "coversCenter": true,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  },
+  {
+    "y": 6400,
+    "data": {
+      "vh": 900,
+      "scrollY": 5955,
+      "sections": [
+        {
+          "i": 0,
+          "blur": 14,
+          "top": -5890,
+          "bottom": -5262,
+          "coversCenter": false,
+          "label": "梁家睿 从兴趣探索，到 AI × IoT 的"
+        },
+        {
+          "i": 1,
+          "blur": 14,
+          "top": -5262,
+          "bottom": -4330,
+          "coversCenter": false,
+          "label": "成长轨迹"
+        },
+        {
+          "i": 2,
+          "blur": 14,
+          "top": -4330,
+          "bottom": -3764,
+          "coversCenter": false,
+          "label": "能力地图"
+        },
+        {
+          "i": 3,
+          "blur": 14,
+          "top": -3764,
+          "bottom": -1897,
+          "coversCenter": false,
+          "label": "实践项目"
+        },
+        {
+          "i": 4,
+          "blur": 14,
+          "top": -1897,
+          "bottom": -1063,
+          "coversCenter": false,
+          "label": "学习记录"
+        },
+        {
+          "i": 5,
+          "blur": 14,
+          "top": -1063,
+          "bottom": -462,
+          "coversCenter": false,
+          "label": "AI 探索台"
+        },
+        {
+          "i": 6,
+          "blur": 11.95,
+          "top": -462,
+          "bottom": 41,
+          "coversCenter": false,
+          "label": "未来方向"
+        },
+        {
+          "i": 7,
+          "blur": 0,
+          "top": 41,
+          "bottom": 532,
+          "coversCenter": true,
+          "label": "Let's Connect"
+        }
+      ]
+    }
+  }
+]

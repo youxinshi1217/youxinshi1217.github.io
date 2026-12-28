@@ -27,3 +27,5 @@ _buildcheck/
 *.njsproj
 *.sln
 *.sw?
+_verify/ 
+node_modules/ 
