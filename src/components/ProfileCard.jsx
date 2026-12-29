@@ -19,6 +19,9 @@ const ProfileCardComponent = ({
   avatarUrl = '<Placeholder for avatar URL>',
   avatarSrcSet = undefined,
   avatarSizes = undefined,
+  avatarBlurUrl = undefined,
+  avatarBlurSrcSet = undefined,
+  variant = undefined,
   iconUrl = '<Placeholder for icon URL>',
   grainUrl = '<Placeholder for grain URL>',
   innerGradient = undefined,
@@ -310,15 +313,18 @@ const ProfileCardComponent = ({
     <div ref={wrapRef} className={`pc-card-wrapper ${className}`.trim()} style={cardStyle}>
       {behindGlowEnabled && <div className="pc-behind" />}
       <div ref={shellRef} className="pc-card-shell">
-        <section className="pc-card">
+        <section
+          className="pc-card"
+          data-variant={variant}
+        >
           <div className="pc-inside">
             <div className="pc-shine" />
             <div className="pc-glare" />
             <div className="pc-content pc-avatar-content">
               <img
                 className="avatar"
-                src={avatarUrl}
-                srcSet={avatarSrcSet}
+                src={variant === 'A' && avatarBlurUrl ? avatarBlurUrl : avatarUrl}
+                srcSet={variant === 'A' && avatarBlurSrcSet ? avatarBlurSrcSet : avatarSrcSet}
                 sizes={avatarSizes}
                 alt={`${name || 'User'} avatar`}
                 width={960}
@@ -338,7 +344,7 @@ const ProfileCardComponent = ({
                       <img
                         src={miniAvatarUrl || avatarUrl}
                         srcSet={avatarSrcSet}
-                        sizes="40px"
+                        sizes="(max-width: 768px) 48px, 88px"
                         alt={`${name || 'User'} mini avatar`}
                         loading="lazy"
                         decoding="async"

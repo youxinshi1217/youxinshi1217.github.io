@@ -6,8 +6,31 @@ import { scrollToTarget } from '../lib/smoother'
 // 目标：让评委 3 秒内理解"这是准大学生 AI × IoT 探索者的成长档案"
 // 动画原则：CSS Animation（Phase 4-1），Avatar 优先 → Name → Identity → CTA，总时长约 1s
 export default function HeroSection() {
+  const cardProps = {
+    name: hero.name,
+    title: site.role,
+    handle: 'liangjiarui',
+    status: 'Online',
+    contactText: '联系我',
+    avatarUrl: hero.avatar.src,
+    avatarSrcSet: hero.avatar.srcSet,
+    avatarSizes: hero.avatar.sizes,
+    avatarBlurUrl: hero.avatar.blurSrc,
+    avatarBlurSrcSet: hero.avatar.blurSrcSet,
+    showUserInfo: true,
+    enableTilt: true,
+    enableMobileTilt: true,
+    behindGlowEnabled: true,
+    innerGradient: 'linear-gradient(145deg, #5C8C7C66 0%, #C99E6B55 100%)',
+    onContactClick: () => {
+      scrollToTarget('#contact', true)
+    },
+  }
   return (
-    <section id="hero" className="mx-auto flex max-w-(--content-max) flex-col gap-8 px-5 pt-14 md:flex-row md:items-center md:pt-(--section-pad-top)">
+    <section
+      id="hero"
+      className="mx-auto flex max-w-(--content-max) flex-col gap-8 px-5 pt-14 md:flex-row md:items-center md:pt-(--section-pad-top)"
+    >
       {/* 左：文案 */}
       {/* data-speed="clamp(1.1)"：随滚动略快浮出；clamp() 保证首屏(above the fold)从自然位置开始，
           加载瞬间不偏移。左列本身无 transform 动画，避免与 ScrollSmoother 的 transform 冲突 */}
@@ -82,24 +105,7 @@ export default function HeroSection() {
           这里插入一层「无任何动画的干净 div」承载 data-lag，避免 transform 冲突。 */}
       <div className="animate-hero-avatar flex-1">
         <div data-lag="0.4">
-          <ProfileCard
-            name={hero.name}
-            title={site.role}
-            handle="liangjiarui"
-            status="Online"
-            contactText="联系我"
-            avatarUrl={hero.avatar.src}
-            avatarSrcSet={hero.avatar.srcSet}
-            avatarSizes={hero.avatar.sizes}
-            showUserInfo
-            enableTilt
-            enableMobileTilt
-            behindGlowEnabled
-            innerGradient="linear-gradient(145deg, #5C8C7C66 0%, #C99E6B55 100%)"
-            onContactClick={() => {
-              scrollToTarget('#contact', true)
-            }}
-          />
+          <ProfileCard {...cardProps} variant="A" />
         </div>
       </div>
     </section>

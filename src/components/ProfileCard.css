@@ -300,8 +300,8 @@
 }
 
 .pc-mini-avatar {
-  width: 48px;
-  height: 48px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid rgba(201, 158, 107, 0.3);
@@ -452,8 +452,8 @@
   }
 
   .pc-mini-avatar {
-    width: 28px;
-    height: 28px;
+    width: 48px;
+    height: 48px;
   }
 
   .pc-user-details {
@@ -583,4 +583,24 @@
   max-height: none;
   width: 100%;
   aspect-ratio: 0.718;
+}
+
+/* 方案 A：主头像使用底部模糊渐隐图，卡片加高 + 头像上移，信息栏浮在深色背景上 */
+.pc-card[data-variant="A"] {
+  height: 700px;
+  max-height: none;
+}
+
+.pc-card[data-variant="A"] .pc-avatar-content .avatar {
+  bottom: calc(-1px + 45px);
+}
+
+@media (max-width: 768px) {
+  .pc-card[data-variant="A"] {
+    height: 500px;
+  }
+
+  .pc-card[data-variant="A"] .pc-avatar-content .avatar {
+    bottom: calc(-1px + 15px);
+  }
 }

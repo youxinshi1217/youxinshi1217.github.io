@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
-import { Renderer, Program, Triangle, Mesh } from 'ogl';
 import './SideRays.css';
+
+const getDprCap = () => (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches ? 1.25 : 2);
 
 const hexToRgb = hex => {
   const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -71,12 +72,17 @@ const SideRays = ({
     const initializeWebGL = async () => {
       if (!containerRef.current) return;
 
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise(resolve => {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(resolve, { timeout: 1200 });
+        else setTimeout(resolve, 300);
+      });
 
       if (!containerRef.current) return;
 
+      const { Renderer, Program, Triangle, Mesh } = await import('ogl');
+
       const renderer = new Renderer({
-        dpr: Math.min(window.devicePixelRatio, 2),
+        dpr: Math.min(window.devicePixelRatio, getDprCap()),
         alpha: true
       });
       rendererRef.current = renderer;
@@ -183,7 +189,7 @@ void main() {
 
       const updateSize = () => {
         if (!containerRef.current || !renderer) return;
-        renderer.dpr = Math.min(window.devicePixelRatio, 2);
+        renderer.dpr = Math.min(window.devicePixelRatio, getDprCap());
         const { clientWidth: w, clientHeight: h } = containerRef.current;
         renderer.setSize(w, h);
         uniforms.iResolution.value = [w * renderer.dpr, h * renderer.dpr];

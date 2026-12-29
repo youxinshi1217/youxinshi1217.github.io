@@ -70,7 +70,7 @@ export default function ImageCarousel({ images, alt = '' }) {
       {/* 主图区：点击放大 */}
       <button
         type="button"
-        className="block h-full w-full cursor-zoom-in focus:outline-none"
+        className="relative block h-full w-full cursor-zoom-in focus:outline-none"
         onClick={() => setLightbox(true)}
         aria-label={`放大查看第 ${current + 1} / ${count} 张`}
       >
@@ -87,7 +87,7 @@ export default function ImageCarousel({ images, alt = '' }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.35 }}
-            className="h-full w-full object-contain"
+            className="absolute inset-0 h-full w-full object-contain"
             draggable={false}
           />
         </AnimatePresence>

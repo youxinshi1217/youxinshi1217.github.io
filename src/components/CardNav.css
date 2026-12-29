@@ -26,6 +26,7 @@
   z-index: 30;
   box-sizing: border-box;
   will-change: height;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 卡片容器：自然流布局，GSAP 测量其 scrollHeight 作为展开目标高度 */
@@ -64,10 +65,13 @@
   color: var(--color-ink);
   cursor: pointer;
   user-select: none;
+  opacity: 0;
+  transform: translateY(50px);
   transition:
     border-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-card:hover,
@@ -75,6 +79,26 @@
   border-color: var(--color-pine);
   transform: translateY(-2px);
   outline: none;
+}
+
+.card-nav-panel.open .nav-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+
+.card-nav-panel.open .nav-card:hover,
+.card-nav-panel.open .nav-card:focus-visible {
+  transform: translateY(-2px);
+}
+
+@keyframes nav-settle {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(0); }
+}
+
+.navbar-glass.nav-settle {
+  animation: nav-settle 0.45s ease;
 }
 
 /* 当前浏览段落高亮（由 IntersectionObserver 的 activeId 映射） */
@@ -144,6 +168,13 @@
 /* 减弱动效：去掉描边/阴影过渡 */
 @media (prefers-reduced-motion: reduce) {
   .navbar-glass.scrolled {
+    transition: none;
+  }
+  .navbar-glass.nav-settle {
+    animation: none;
+  }
+  .card-nav-panel,
+  .nav-card {
     transition: none;
   }
 }

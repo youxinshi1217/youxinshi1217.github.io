@@ -35,9 +35,11 @@ export const hero = {
   ],
   // 头像：Hero 用真人照（非机器人脸）。src 置 null 时渲染克制约占位卡
   avatar: {
-    src: '/hero-960.webp',
-    srcSet: '/hero-480.webp 480w, /hero-960.webp 960w',
-    sizes: '(max-width: 768px) 90vw, 480px',
+    src: '/hero-960.webp?v=2',
+    srcSet: '/hero-480.webp?v=2 480w, /hero-960.webp?v=2 960w',
+    blurSrc: '/hero-blur-960.webp',
+    blurSrcSet: '/hero-blur-480.webp 480w, /hero-blur-960.webp 960w',
+    sizes: '(max-width: 768px) 90vw, 500px',
     alt: '梁家睿头像',
   },
 }

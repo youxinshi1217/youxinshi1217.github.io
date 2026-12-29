@@ -22,7 +22,7 @@ hero = PUB / "hero.png"
 if hero.exists():
     ensure(ORIG)
     shutil.move(str(hero), str(ORIG / "hero.png"))
-img = Image.open(ORIG / "hero.png").convert("RGB")
+img = Image.open(ORIG / "hero.png").convert("RGBA")
 save_webp(img, PUB / "hero-480.webp", 480, 82)
 save_webp(img, PUB / "hero-960.webp", 960, 82)
 
@@ -42,7 +42,6 @@ mapping = {}
 for i, name in enumerate(names, 1):
     src = PUB / "certs" / name
     if not src.exists():
-        print("MISSING cert:", name)
         continue
     ensure(ORIG / "certs")
     shutil.move(str(src), str(ORIG / "certs" / name))

@@ -3,12 +3,6 @@
 //   1. 让 ArchiveNavbar 等「跳转锚点」用更平滑的 smoother.scrollTo 代替原生 scrollIntoView，
 //      从而跟平滑滚动一致（否则会和 ScrollSmoother 打架）。
 //   2. 当 reduced-motion 跳过了 ScrollSmoother（未创建实例）时，自动回退到浏览器原生滚动。
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ScrollSmoother } from 'gsap/ScrollSmoother'
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
-
 let smoother = null
 
 export function setSmoother(instance) {

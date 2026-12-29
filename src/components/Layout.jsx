@@ -1,51 +1,93 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import ArchiveNavbar from './ArchiveNavbar'
-import ArchiveFooter from './ArchiveFooter'
 import AmbientBackground from './AmbientBackground'
 import SmoothScroll from './SmoothScroll'
 import HeroSection from '../sections/HeroSection'
-import JourneySection from '../sections/JourneySection'
-import CapabilitySection from '../sections/CapabilitySection'
-import WorksSection from '../sections/WorksSection'
-import LearningRecordsSection from '../sections/LearningRecordsSection'
-import AIDeskSection from '../sections/AIDeskSection'
-import FutureVisionSection from '../sections/FutureVisionSection'
-import ContactSection from '../sections/ContactSection'
+import { getSmoother } from '../lib/smoother'
 
-// 基础框架 —— 阶段占位布局（后续各 section 独立开发后替换）
-// 当前为可运行骨架：顶部导航占位 + Hero 首发 + Journey + 页脚
+const JourneySection = lazy(() => import('../sections/JourneySection'))
+const CapabilitySection = lazy(() => import('../sections/CapabilitySection'))
+const WorksSection = lazy(() => import('../sections/WorksSection'))
+const LearningRecordsSection = lazy(() => import('../sections/LearningRecordsSection'))
+const AIDeskSection = lazy(() => import('../sections/AIDeskSection'))
+const FutureVisionSection = lazy(() => import('../sections/FutureVisionSection'))
+const ContactSection = lazy(() => import('../sections/ContactSection'))
+const ArchiveFooter = lazy(() => import('./ArchiveFooter'))
+
+function LoadedSection({ children }) {
+  useEffect(() => {
+    const timer = setTimeout(() => getSmoother()?.refresh?.(), 50)
+    return () => clearTimeout(timer)
+  }, [])
+  return children
+}
+
+function LazySection({ id, minHeight = 520, children }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || visible) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [visible])
+
+  if (!visible) {
+    return <div ref={ref} id={id} data-lazy-id={id} style={{ minHeight }} />
+  }
+
+  return (
+    <Suspense fallback={<div id={id} style={{ minHeight }} />}>
+      <LoadedSection>{children}</LoadedSection>
+    </Suspense>
+  )
+}
+
 export default function Layout() {
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
-      {/* 背景氛围层（P0）：fixed 固定铺底，纯装饰 —— 必须在 #smooth-wrapper 之外，
-          否则会被 content 的 transform 新建的包含块困住 */}
       <AmbientBackground />
-
-      {/* 顶部导航 —— ArchiveNavbar（fixed）：同样在 wrapper 之外 */}
       <ArchiveNavbar />
 
-      {/* 滚动平滑容器：仅此处内容随平滑滚动移动；main + footer 包进 wrapper */}
       <SmoothScroll>
-        {/* 导航栏已改为 fixed 脱离文档流，这里补回其高度，避免首屏内容被遮住 */}
         <main className="relative z-10 pt-[var(--nav-h)]">
           <HeroSection />
-          {/* 成长轨迹 —— JourneySection（Phase 1-C-2） */}
-          <JourneySection />
-          {/* 能力地图 —— CapabilitySection（Phase 1-C-3） */}
-          <CapabilitySection />
-          {/* 实践项目 —— WorksSection（Phase 1-C-4） */}
-          <WorksSection />
-          {/* 学习记录 —— LearningRecordsSection（Phase 1-C-5） */}
-          <LearningRecordsSection />
-          {/* AI 探索台 —— AIDeskSection（Phase 1-C-6） */}
-          <AIDeskSection />
-          {/* 未来方向 —— FutureVisionSection（Phase 1-C-7） */}
-          <FutureVisionSection />
-          {/* 联系方式 —— ContactSection（Phase 1-C-8） */}
-          <ContactSection />
+          <LazySection id="journey" minHeight={620}>
+            <JourneySection />
+          </LazySection>
+          <LazySection id="capability" minHeight={620}>
+            <CapabilitySection />
+          </LazySection>
+          <LazySection id="works" minHeight={760}>
+            <WorksSection />
+          </LazySection>
+          <LazySection id="learning-records" minHeight={760}>
+            <LearningRecordsSection />
+          </LazySection>
+          <LazySection id="ai-desk" minHeight={620}>
+            <AIDeskSection />
+          </LazySection>
+          <LazySection id="future" minHeight={520}>
+            <FutureVisionSection />
+          </LazySection>
+          <LazySection id="contact" minHeight={520}>
+            <ContactSection />
+          </LazySection>
         </main>
 
-        {/* 页脚 —— ArchiveFooter（Phase 1-C-9-B） */}
-        <ArchiveFooter className="relative z-10" />
+        <LazySection id="footer" minHeight={200}>
+          <ArchiveFooter className="relative z-10" />
+        </LazySection>
       </SmoothScroll>
     </div>
   )
